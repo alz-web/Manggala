@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sinergi Manggala · Akademik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Miranda&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #dc2626;
+            --red-dark: #b91c1c;
+            --red-soft: #fef2f2;
+            --red-glow: rgba(220, 38, 38, 0.12);
+            --red-accent-light: #fecaca;
+            --bg-page: #faf7f4;
+            --bg-card: #ffffff;
+            --border-card: #e9dbd0;
+            --border-hover: #c0392b;
+            --text-main: #1c1917;
+            --text-muted: #6b5a4e;
+            --text-soft: #8c7b6e;
+            --shadow-card: 0 2px 16px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+            --shadow-hover: 0 12px 32px rgba(180,0,0,0.12), 0 0 0 1px rgba(180,40,40,0.15);
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --navbar-height: 78px;
+            --backdrop-blur: 18px;
+            --transition-fast: 0.2s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        html { font-size: 106.25%; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(220,38,38,0.03) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 60%, rgba(180,50,50,0.04) 0%, transparent 60%),
+                var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            padding-top: var(--navbar-height);
+        }
+
+        /* Navbar (unchanged) */
+        .global-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(18,8,8,0.88);
+            backdrop-filter: blur(var(--backdrop-blur));
+            padding: 0.7rem 2.4rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1100; min-height: var(--navbar-height);
+            border-bottom: 1px solid rgba(200,80,80,0.2);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+            transition: 0.35s;
+        }
+        .global-nav.scrolled {
+            background: rgba(14,4,4,0.96);
+            border-bottom-color: rgba(200,70,70,0.35);
+        }
+        .logo {
+            display: flex; align-items: center; background: transparent; border: none;
+            font-family: 'Miranda', sans-serif; gap: 10px; cursor: pointer;
+        }
+        .logo img { width: 42px; height: 42px; }
+        .logo span {
+            font-size: 1.35rem; font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #ffe0e0);
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .logo .akademik-tag {
+            font-family: 'Outfit', sans-serif; font-size: 0.68rem; font-weight: 600;
+            color: #ffb8b8; background: rgba(220,38,38,0.22); padding: 0.25rem 0.7rem; border-radius: 20px;
+        }
+        .nav-right { display: flex; gap: 0.3rem; }
+        .nav-btn {
+            background: transparent; border: none; font-weight: 600; font-size: 0.9rem;
+            padding: 0.55rem 1.7rem; border-radius: 40px; cursor: pointer; color: #e0d0d0;
+            position: relative; transition: var(--transition-fast);
+        }
+        .nav-btn::after {
+            content: ''; position: absolute; bottom: 6px; left: 50%;
+            transform: translateX(-50%) scaleX(0); width: 38%; height: 2.5px;
+            background: var(--red); border-radius: 3px; transition: var(--transition-fast);
+        }
+        .nav-btn:hover, .nav-btn.active-nav { color: #fff; background: rgba(255,255,255,0.04); }
+        .nav-btn:hover::after, .nav-btn.active-nav::after { transform: translateX(-50%) scaleX(1); }
+
+        /* Hero */
+        .hero-prodi {
+            width: 100%; min-height: 30vh;
+            background: linear-gradient(135deg, #fef7f3, #fce8e4);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            padding: 2.5rem 2rem; border-bottom: 1px solid rgba(200,70,70,0.2);
+        }
+        .hero-prodi .hero-title { font-size: 3.2rem; font-weight: 800; color: #1c0a0a; }
+        .hero-prodi .accent {
+            background: linear-gradient(135deg, #b91c1c, #dc2626);
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .hero-prodi .hero-sub { font-size: 1.05rem; color: #7a5a50; margin-top: 0.5rem; }
+
+        /* ── Prodi layout (equal height) ── */
+        .prodi-layout {
+            display: grid;
+            grid-template-columns: 35% 65%;
+            gap: 2rem;
+            max-width: 1440px;
+            margin: 2.5rem auto;
+            padding: 1.5rem 2rem;
+            align-items: stretch;
+        }
+        .prodi-text {
+            background: linear-gradient(160deg, rgba(255,251,249,0.85), rgba(255,245,240,0.8));
+            backdrop-filter: blur(2px);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(233,219,208,0.5);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .prodi-text h2 {
+            font-size: 1.65rem; font-weight: 700; color: #1c1917;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .prodi-text h2 i { color: var(--red); }
+        .prodi-text .intro-text { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* ── New logo progress bar ── */
+        .logo-progress-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        .logo-progress-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            /* size can be adjusted to match logo proportions */
+        }
+        .logo-base {
+            position: absolute;
+            inset: 0;
+            background-image: url('logoshape.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.25;               /* dimmed empty logo */
+            filter: grayscale(1);
+        }
+        .logo-fill {
+            position: absolute;
+            inset: 0;
+            /* red gradient visible only inside the logo */
+            background: linear-gradient(135deg, #dc2626, #fca5a5);
+            mask-image: url('logoshape.png');
+            -webkit-mask-image: url('logoshape.png');
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            /* clip from left based on progress (set by JS) */
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 0.4s ease;
+        }
+        .progress-text-below {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 0.8rem;
+        }
+        .progress-text-below span {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .semester-timeline {
+            border-top: 1px dashed rgba(233,219,208,0.6);
+            padding-top: 1rem;
+        }
+        .semester-timeline h3 {
+            font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .semester-timeline h3 i { color: var(--red); }
+        .timeline-status { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Right grid (prodi cards) */
+        .prodi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+        }
+        .prodi-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            padding: 1.6rem 1.4rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-fast);
+            display: flex; flex-direction: column;
+            gap: 0.8rem;
+            height: 100%;
+        }
+        .prodi-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+        .card-icon-wrap {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card-icon-wrap i { font-size: 1.4rem; color: var(--red); }
+        .card-title { font-size: 1.2rem; font-weight: 700; }
+        .card-desc { color: var(--text-muted); font-size: 0.84rem; line-height: 1.5; }
+
+        .btn-outline-sm {
+            background: transparent; border: 1.5px solid var(--red);
+            color: var(--red-dark); padding: 0.4rem 1rem; border-radius: 30px;
+            font-weight: 600; font-size: 0.75rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+            transition: var(--transition-fast);
+            margin-top: auto;
+        }
+        .btn-outline-sm:hover { background: var(--red); color: #fff; }
+
+        /* ── Concentration page: two‑column split ── */
+        .concentration-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            align-items: start;
+        }
+        .concentration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .conc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .conc-card:hover, .conc-card.selected {
+            border-color: var(--red);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        .conc-card.selected {
+            background: var(--red-soft);
+            border-color: var(--red-dark);
+        }
+        .conc-card .card-title { font-size: 1.1rem; font-weight: 700; }
+
+        /* Schedule panel on the right */
+        .schedule-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            position: sticky;
+            top: calc(var(--navbar-height) + 2rem);
+            box-shadow: var(--shadow-card);
+            border-left: 4px solid var(--red);
+        }
+        .schedule-panel h3 {
+            font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .schedule-block {
+            margin-bottom: 1.2rem;
+        }
+        .schedule-block h4 {
+            font-size: 0.85rem; font-weight: 700; color: var(--red-dark);
+            margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .schedule-list {
+            list-style: none; padding: 0; margin: 0;
+        }
+        .schedule-list li {
+            display: flex; justify-content: space-between;
+            font-size: 0.8rem; padding: 0.3rem 0;
+            border-bottom: 1px solid #faf5f0;
+        }
+        .schedule-list li:last-child { border-bottom: none; }
+        .schedule-list .course-name { font-weight: 600; color: var(--text-main); }
+        .schedule-list .exam-date { color: var(--text-muted); }
+        .schedule-list .not-scheduled { color: #c0b0a0; font-style: italic; }
+
+        /* Other pages (unchanged) */
+        .container { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem; }
+        .page { display: block; animation: fadeIn 0.35s ease; }
+        .page.hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-header { margin-bottom: 2rem; }
+        .section-title { font-size: 1.8rem; font-weight: 700; }
+        .section-header::after { content: ''; display: block; width: 54px; height: 3px; background: var(--red); margin-top: 0.6rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 1.3rem; cursor: pointer; transition: var(--transition-fast); }
+        .card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+        .tab-bar { display: flex; gap: 1rem; border-bottom: 2px solid #f0e8df; margin-bottom: 1.5rem; }
+        .tab { padding: 0.55rem 1.2rem; font-weight: 600; cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; }
+        .tab.active { border-bottom-color: var(--red); color: var(--red-dark); }
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .content-item { background: var(--bg-card); border:1px solid var(--border-card); border-radius: var(--radius-sm); padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+        .back-btn, .nav-ctrl-btn { background: var(--bg-card); border:1px solid var(--border-card); padding:0.45rem 1.1rem; border-radius:40px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin-bottom:1rem; }
+        .player-layout { display: grid; grid-template-columns: 1fr 320px; gap:1.5rem; }
+        .sidebar { background: var(--bg-card); border:1px solid var(--border-card); border-left:3px solid var(--red); border-radius:var(--radius-md); padding:1.2rem; }
+        .placeholder-video { background:#f5ede6; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; border-radius:var(--radius-md); cursor:pointer; flex-direction:column; gap:0.8rem; border:2px dashed var(--border-card); }
+
+        @media (max-width: 1100px) {
+            .prodi-layout { grid-template-columns: 1fr; }
+            .prodi-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+            .prodi-text { position: static; }
+            .concentration-layout { grid-template-columns: 1fr; }
+            .schedule-panel { position: static; margin-top: 2rem; }
+        }
+        @media (max-width: 700px) {
+            .prodi-grid { grid-template-columns: 1fr; }
+            .concentration-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="global-nav" id="navbar">
+    <div class="nav-left">
+        <button class="logo" id="logoButton">
+            <img id="logoImage" src="Asset/logo-putih.png" alt="logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <i class="fas fa-graduation-cap" style="display:none; font-size:1.4rem; color:#fff;"></i>
+            <span>Manggala</span>
+            <span class="akademik-tag">Akademik</span>
+        </button>
+    </div>
+    <div class="nav-right">
+        <button class="nav-btn" id="navBeranda">Beranda</button>
+        <button class="nav-btn active-nav" id="navAkademik">Akademik</button>
+    </div>
+</nav>
+
+<div id="heroProdi" class="hero-prodi" style="display: none;">
+    <div class="hero-inner">
+        <h1 class="hero-title"><span class="accent">Sinergi Manggala</span> <br>Akademik</h1>
+        <p class="hero-sub">Tiga program studi unggulan dengan konsentrasi pilihan</p>
+    </div>
+</div>
+
+<!-- Prodi page -->
+<div id="prodiPage" class="page">
+    <div class="prodi-layout">
+        <div class="prodi-text">
+            <div>
+                <h2><i class="fas fa-graduation-cap"></i> Program Studi</h2>
+                <p class="intro-text">Pilih program studi dan konsentrasi untuk melihat mata kuliah serta jadwal ujian spesifik.</p>
+            </div>
+            <!-- Logo progress bar -->
+            <div class="logo-progress-wrapper">
+                <div class="logo-progress-container">
+                    <div class="logo-base"></div>
+                    <div class="logo-fill" id="logoFill"></div>
+                </div>
+                <div class="progress-text-below" id="progressTextBelow">8 / 16</div>
+            </div>
+            <div class="semester-timeline">
+                <h3><i class="fas fa-calendar-alt"></i> Perjalanan Semester</h3>
+                <div class="timeline-status" id="timelineStatus"></div>
+            </div>
+        </div>
+        <div class="prodi-grid" id="prodiGridContainer"></div>
+    </div>
+</div>
+
+<!-- Concentration page -->
+<div id="concentrationPage" class="page hidden">
+    <div class="container" style="max-width:1400px;">
+        <button class="back-btn" id="backToProdiFromConc"><i class="fas fa-arrow-left"></i> Semua Program Studi</button>
+        <div class="section-header">
+            <h1 class="section-title" id="concHeaderTitle">Pilih Konsentrasi</h1>
+            <p class="section-desc" id="concProdiDesc"></p>
+        </div>
+        <div class="concentration-layout">
+            <div class="concentration-grid" id="concentrationGrid"></div>
+            <div class="schedule-panel" id="schedulePanel">
+                <h3><i class="fas fa-calendar-alt"></i> <span id="scheduleTitle">Pilih konsentrasi</span></h3>
+                <div id="scheduleContent">
+                    <p style="color: var(--text-muted);">Klik salah satu konsentrasi untuk melihat jadwal UTS/UAS.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mata kuliah page -->
+<div id="matkulPage" class="page hidden">
+    <div class="container">
+        <button class="back-btn" id="backToConcentration"><i class="fas fa-arrow-left"></i> Pilih Konsentrasi Lain</button>
+        <div class="section-header">
+            <h1 class="section-title" id="matkulHeaderTitle">Mata Kuliah</h1>
+            <div id="matkulHeaderDesc" class="section-desc"></div>
+        </div>
+        <div class="card-grid" id="courseGrid"></div>
+    </div>
+</div>
+
+<!-- Detail & player pages unchanged -->
+<div id="detailPage" class="page hidden">
+    <div class="container">
+        <button class="back-btn" id="backToMatkul"><i class="fas fa-arrow-left"></i> Kembali ke Mata Kuliah</button>
+        <div id="detailHeader"></div>
+        <div class="tab-bar" id="tabBar"></div>
+        <div id="detailContent"></div>
+    </div>
+</div>
+<div id="playerPage" class="page hidden">
+    <div class="container">
+        <button class="back-btn" id="backToDetail"><i class="fas fa-arrow-left"></i> Detail Mata Kuliah</button>
+        <div class="player-layout">
+            <div>
+                <div id="videoContainer"></div>
+                <div style="display:flex; justify-content:space-between; margin-top:1rem;">
+                    <button class="nav-ctrl-btn" id="prevContentBtn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                    <button class="nav-ctrl-btn" id="nextContentBtn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="sidebar">
+                <div id="sidebarTitle"></div>
+                <div id="sidebarMeta" style="margin:0.4rem 0; font-size:0.85rem; color:var(--text-muted);"></div>
+                <div id="sidebarChapters"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        // Data (unchanged)
+        const prodiData = [
+            {
+                id: 'ti',
+                name: 'Teknik Informatika',
+                icon: 'fa-laptop-code',
+                desc: 'Pemrograman, AI, Jaringan, dan Pengembangan Perangkat Lunak modern.',
+                concentrations: [
+                    {
+                        id: 'se',
+                        name: 'Software Engineering',
+                        exams: {
+                            uts: [
+                                { courseId: 'ti01', date: '10 Maret' },
+                                { courseId: 'ti02', date: '11 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'ti01', date: '2 Juni' },
+                                { courseId: 'ti02', date: '3 Juni' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'ai',
+                        name: 'Artificial Intelligence',
+                        exams: {
+                            uts: [
+                                { courseId: 'ti03', date: '12 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'ti03', date: '4 Juni' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'net',
+                        name: 'Computer Networks',
+                        exams: {
+                            uts: [
+                                { courseId: 'ti04', date: '14 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'ti04', date: '6 Juni' }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'si',
+                name: 'Sistem Informasi',
+                icon: 'fa-database',
+                desc: 'Analisis Bisnis, Basis Data, ERP, dan Manajemen Proyek TI.',
+                concentrations: [
+                    {
+                        id: 'bis',
+                        name: 'Business Intelligence',
+                        exams: {
+                            uts: [
+                                { courseId: 'si01', date: '10 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'si01', date: '2 Juni' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'erp',
+                        name: 'ERP Systems',
+                        exams: {
+                            uts: [
+                                { courseId: 'si02', date: '11 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'si02', date: '3 Juni' }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'mi',
+                name: 'Manajemen Informatika',
+                icon: 'fa-chart-line',
+                desc: 'Tata Kelola TI, E-bisnis, Optimasi Proses, dan Keamanan Informasi.',
+                concentrations: [
+                    {
+                        id: 'gov',
+                        name: 'IT Governance',
+                        exams: {
+                            uts: [
+                                { courseId: 'mi01', date: '10 Maret' }
+                            ],
+                            uas: [
+                                { courseId: 'mi01', date: '2 Juni' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'ebiz',
+                        name: 'E-Business',
+                        exams: {
+                            uts: [],
+                            uas: []   // belum dijadwalkan
+                        }
+                    }
+                ]
+            }
+        ];
+
+        const matkulData = {
+            ti: [
+                { id:'ti01', name:'Algoritma & Struktur Data', sks:4, semester:1, progress:65, videos:8, materi:4, concentrationId:'se' },
+                { id:'ti02', name:'Pemrograman Berorientasi Objek', sks:3, semester:2, progress:40, videos:6, materi:3, concentrationId:'se' },
+                { id:'ti03', name:'Kecerdasan Buatan', sks:3, semester:5, progress:20, videos:5, materi:2, concentrationId:'ai' },
+                { id:'ti04', name:'Jaringan Komputer', sks:3, semester:3, progress:50, videos:4, materi:3, concentrationId:'net' },
+            ],
+            si: [
+                { id:'si01', name:'Analisis & Desain Sistem', sks:4, semester:2, progress:50, videos:6, materi:4, concentrationId:'bis' },
+                { id:'si02', name:'Manajemen Basis Data', sks:3, semester:3, progress:55, videos:5, materi:3, concentrationId:'erp' },
+            ],
+            mi: [
+                { id:'mi01', name:'Tata Kelola TI', sks:3, semester:3, progress:45, videos:4, materi:3, concentrationId:'gov' },
+                { id:'mi02', name:'E-Bisnis', sks:3, semester:4, progress:30, videos:4, materi:2, concentrationId:'ebiz' },
+            ]
+        };
+
+        const kontenData = {};
+        Object.keys(matkulData).forEach(prodiId => {
+            matkulData[prodiId].forEach(mk => {
+                const videos = [], materis = [];
+                for (let i=1; i<=mk.videos; i++) videos.push({ id:`${mk.id}-v${i}`, title:`Video ${i}: Konsep ${mk.name}`, duration:'15:30', type:'video', chapters:[{time:'00:00', title:'Pendahuluan'},{time:'05:20', title:'Inti Materi'}], embedId:'dQw4w9WgXcQ' });
+                for (let i=1; i<=mk.materi; i++) materis.push({ id:`${mk.id}-m${i}`, title:`Materi ${i}: Modul ${mk.name}`, format:'PDF', fileSize:'2.1 MB', type:'materi' });
+                kontenData[mk.id] = { videos, materis };
+            });
+        });
+
+        let currentProdiId = null;
+        let currentConcentrationId = null;
+        let currentMatkulId = null;
+        let currentTab = 'video';
+        let currentContentIndex = 0;
+        let currentContentList = [];
+
+        const prodiPage = document.getElementById('prodiPage');
+        const concentrationPage = document.getElementById('concentrationPage');
+        const matkulPage = document.getElementById('matkulPage');
+        const detailPage = document.getElementById('detailPage');
+        const playerPage = document.getElementById('playerPage');
+        const heroProdi = document.getElementById('heroProdi');
+
+        function showPage(page) {
+            [prodiPage, concentrationPage, matkulPage, detailPage, playerPage].forEach(p => p.classList.add('hidden'));
+            if (page) page.classList.remove('hidden');
+            heroProdi.style.display = (page === prodiPage) ? 'flex' : 'none';
+            window.scrollTo(0,0);
+        }
+
+        function goToProdi() {
+            currentProdiId = null;
+            currentConcentrationId = null;
+            showPage(prodiPage);
+        }
+        function goToConcentration() {
+            renderConcentrationPage();
+            showPage(concentrationPage);
+        }
+        function goToMatkul() {
+            renderMatkulPage();
+            showPage(matkulPage);
+        }
+        function goToDetail() {
+            renderDetailPage();
+            showPage(detailPage);
+        }
+        function goToPlayer() {
+            renderPlayerPage();
+            showPage(playerPage);
+        }
+
+        // ── Logo progress bar ──
+        function updateLogoProgress(currentWeek = 8) {
+            const percentage = Math.round((currentWeek / 16) * 100);
+            const fillEl = document.getElementById('logoFill');
+            if (fillEl) {
+                fillEl.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            }
+            const textEl = document.getElementById('progressTextBelow');
+            if (textEl) {
+                textEl.innerHTML = `<strong>${currentWeek}</strong> / 16 <span style="font-weight:400;color:var(--text-muted);">minggu berjalan</span>`;
+            }
+            document.getElementById('timelineStatus').innerHTML = `Semester berjalan: <strong>${currentWeek}</strong> dari 16 minggu`;
+        }
+
+        // ── Prodi cards ──
+        function renderProdiPage() {
+            const container = document.getElementById('prodiGridContainer');
+            container.innerHTML = prodiData.map(prodi => `
+                <div class="prodi-card" data-prodi="${prodi.id}">
+                    <div class="card-icon-wrap"><i class="fas ${prodi.icon}"></i></div>
+                    <div class="card-title">${prodi.name}</div>
+                    <div class="card-desc">${prodi.desc}</div>
+                    <button class="btn-outline-sm">Pilih Konsentrasi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('.prodi-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    currentProdiId = card.dataset.prodi;
+                    goToConcentration();
+                });
+            });
+        }
+
+        // ── Concentration page ──
+        function renderConcentrationPage() {
+            const prodi = prodiData.find(p => p.id === currentProdiId);
+            if (!prodi) return;
+            document.getElementById('concHeaderTitle').textContent = `Konsentrasi ${prodi.name}`;
+            document.getElementById('concProdiDesc').textContent = prodi.desc;
+
+            const grid = document.getElementById('concentrationGrid');
+            grid.innerHTML = prodi.concentrations.map(conc => `
+                <div class="conc-card" data-conc="${conc.id}">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="card-icon-wrap" style="width:40px;height:40px;border-radius:10px;">
+                            <i class="fas fa-layer-group" style="font-size:1rem;"></i>
+                        </div>
+                        <div class="card-title">${conc.name}</div>
+                    </div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">
+                        ${(matkulData[prodi.id]||[]).filter(mk=>mk.concentrationId===conc.id).length} mata kuliah
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('scheduleTitle').textContent = 'Pilih konsentrasi';
+            document.getElementById('scheduleContent').innerHTML = '<p style="color: var(--text-muted);">Klik salah satu konsentrasi untuk melihat jadwal UTS/UAS.</p>';
+
+            grid.querySelectorAll('.conc-card').forEach(card => card.classList.remove('selected'));
+            const firstCard = grid.querySelector('.conc-card');
+            if (firstCard) {
+                firstCard.classList.add('selected');
+                updateSchedulePanel(prodi, firstCard.dataset.conc);
+            }
+
+            grid.querySelectorAll('.conc-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    grid.querySelectorAll('.conc-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    updateSchedulePanel(prodi, card.dataset.conc);
+                });
+            });
+        }
+
+        function updateSchedulePanel(prodi, concId) {
+            const conc = prodi.concentrations.find(c => c.id === concId);
+            if (!conc) return;
+            document.getElementById('scheduleTitle').textContent = conc.name;
+
+            const courses = (matkulData[prodi.id] || []).filter(mk => mk.concentrationId === concId);
+            const utsList = courses.map(course => {
+                const exam = conc.exams.uts.find(e => e.courseId === course.id);
+                const date = exam ? exam.date : null;
+                return `<li><span class="course-name">${course.name}</span><span class="exam-date ${date ? '' : 'not-scheduled'}">${date || 'Belum dijadwalkan'}</span></li>`;
+            }).join('') || '<li style="color:#c0b0a0;">Tidak ada mata kuliah</li>';
+
+            const uasList = courses.map(course => {
+                const exam = conc.exams.uas.find(e => e.courseId === course.id);
+                const date = exam ? exam.date : null;
+                return `<li><span class="course-name">${course.name}</span><span class="exam-date ${date ? '' : 'not-scheduled'}">${date || 'Belum dijadwalkan'}</span></li>`;
+            }).join('') || '<li style="color:#c0b0a0;">Tidak ada mata kuliah</li>';
+
+            document.getElementById('scheduleContent').innerHTML = `
+                <div class="schedule-block">
+                    <h4><i class="fas fa-pen-alt"></i> UTS</h4>
+                    <ul class="schedule-list">${utsList}</ul>
+                </div>
+                <div class="schedule-block">
+                    <h4><i class="fas fa-trophy"></i> UAS</h4>
+                    <ul class="schedule-list">${uasList}</ul>
+                </div>
+                <button class="btn-outline-sm" id="goToMatkulBtn" style="margin-top:1rem;">Lihat Mata Kuliah <i class="fas fa-arrow-right"></i></button>
+            `;
+            document.getElementById('goToMatkulBtn').addEventListener('click', () => {
+                currentConcentrationId = concId;
+                goToMatkul();
+            });
+        }
+
+        // ── Mata kuliah page ──
+        function renderMatkulPage() {
+            const prodi = prodiData.find(p => p.id === currentProdiId);
+            const conc = prodi.concentrations.find(c => c.id === currentConcentrationId);
+            document.getElementById('matkulHeaderTitle').textContent = `${conc.name} - Mata Kuliah`;
+            document.getElementById('matkulHeaderDesc').textContent = `Konsentrasi ${conc.name} · ${prodi.name}`;
+
+            const courses = (matkulData[currentProdiId] || []).filter(mk => mk.concentrationId === currentConcentrationId);
+            const grid = document.getElementById('courseGrid');
+            if (courses.length === 0) {
+                grid.innerHTML = '<p style="color:var(--text-muted);">Belum ada mata kuliah untuk konsentrasi ini.</p>';
+                return;
+            }
+            grid.innerHTML = courses.map(mk => `
+                <div class="card" data-matkul="${mk.id}">
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:0.5rem;">
+                        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#fef2f2,#fee2e2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-book" style="color:var(--red);"></i></div>
+                        <div>
+                            <div class="card-title" style="margin:0; font-size:1rem;">${mk.name}</div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">${mk.sks} SKS · Semester ${mk.semester}</div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">
+                        <span class="stat-pill"><i class="fas fa-video"></i> ${(kontenData[mk.id]?.videos?.length||0)+(kontenData[mk.id]?.materis?.length||0)} konten</span>
+                    </div>
+                    <button class="btn-outline-sm" style="margin-top:0.5rem;">Buka</button>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('.card').forEach(c => {
+                c.addEventListener('click', () => {
+                    currentMatkulId = c.dataset.matkul;
+                    currentTab = 'video';
+                    currentContentIndex = 0;
+                    goToDetail();
+                });
+            });
+        }
+
+        // ── Detail & player (unchanged) ──
+        function renderDetailPage() {
+            const prodiCourses = matkulData[currentProdiId] || [];
+            const mk = prodiCourses.find(m => m.id === currentMatkulId);
+            if(!mk) return;
+            const kd = kontenData[currentMatkulId] || { videos:[], materis:[] };
+            currentContentList = currentTab === 'video' ? kd.videos : kd.materis;
+            document.getElementById('detailHeader').innerHTML = `<div style="font-size:1.7rem;font-weight:700;">${mk.name}</div><div class="section-desc">${mk.sks} SKS · Semester ${mk.semester}</div>`;
+            document.getElementById('tabBar').innerHTML = `
+                <div class="tab ${currentTab==='video'?'active':''}" data-tab="video"><i class="fas fa-play-circle"></i> Video (${kd.videos.length})</div>
+                <div class="tab ${currentTab==='materi'?'active':''}" data-tab="materi"><i class="fas fa-file-pdf"></i> Materi (${kd.materis.length})</div>`;
+            renderDetailContent();
+            document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', function(){
+                currentTab = this.dataset.tab;
+                currentContentIndex = 0;
+                renderDetailPage();
+            }));
+        }
+
+        function renderDetailContent() {
+            const items = currentContentList;
+            const container = document.getElementById('detailContent');
+            if(!items.length) { container.innerHTML = '<p style="color:var(--text-muted);">Belum ada konten.</p>'; return; }
+            container.innerHTML = '<div class="items-grid">'+items.map((item,i) => `
+                <div class="content-item" data-index="${i}" data-type="${item.type}">
+                    <div><i class="fas ${item.type==='video'?'fa-play-circle':'fa-file-pdf'}"></i> ${item.title}</div>
+                    <span class="badge">${item.type==='video'?'Tonton':'Unduh'}</span>
+                </div>
+            `).join('')+'</div>';
+            document.querySelectorAll('.content-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    currentContentIndex = parseInt(el.dataset.index);
+                    currentContentList = (el.dataset.type === 'video') ? kontenData[currentMatkulId]?.videos : kontenData[currentMatkulId]?.materis;
+                    goToPlayer();
+                });
+            });
+        }
+
+        function renderPlayerPage() {
+            const item = currentContentList[currentContentIndex];
+            if(!item) return;
+            const vc = document.getElementById('videoContainer');
+            if(item.type === 'video') {
+                vc.innerHTML = `<div class="placeholder-video" id="playVideoBtn"><i class="fas fa-play-circle" style="font-size:3rem;"></i><span>${item.title}</span></div>`;
+                document.getElementById('playVideoBtn')?.addEventListener('click', ()=> vc.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.embedId}?autoplay=1" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:18px;"></iframe>`);
+            } else {
+                vc.innerHTML = `<div class="placeholder-video"><i class="fas fa-file-pdf"></i><span>${item.title}</span><button class="btn-outline-sm" id="downloadBtn">Unduh PDF</button></div>`;
+                document.getElementById('downloadBtn')?.addEventListener('click', ()=> alert('Simulasi unduh: '+item.title));
+            }
+            document.getElementById('sidebarTitle').innerHTML = `<strong>${item.title}</strong>`;
+            document.getElementById('sidebarMeta').innerHTML = item.type==='video' ? `Durasi: ${item.duration}` : `Ukuran: ${item.fileSize}`;
+            document.getElementById('sidebarChapters').innerHTML = item.chapters ? item.chapters.map(ch => `<div>${ch.time} - ${ch.title}</div>`).join('') : '';
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            const prev = document.getElementById('prevContentBtn'), next = document.getElementById('nextContentBtn');
+            if(prev) { prev.disabled = currentContentIndex <= 0; }
+            if(next) { next.disabled = currentContentIndex >= currentContentList.length-1; }
+        }
+
+        // Back buttons
+        document.getElementById('backToProdiFromConc').addEventListener('click', goToProdi);
+        document.getElementById('backToConcentration').addEventListener('click', () => {
+            currentConcentrationId = null;
+            goToConcentration();
+        });
+        document.getElementById('backToMatkul').addEventListener('click', goToMatkul);
+        document.getElementById('backToDetail').addEventListener('click', goToDetail);
+        document.getElementById('prevContentBtn').addEventListener('click', ()=>{ if(currentContentIndex>0){ currentContentIndex--; renderPlayerPage(); } });
+        document.getElementById('nextContentBtn').addEventListener('click', ()=>{ if(currentContentIndex<currentContentList.length-1){ currentContentIndex++; renderPlayerPage(); } });
+
+        window.addEventListener('scroll', ()=>{
+            const scrolled = window.scrollY > 25;
+            document.getElementById('navbar').classList.toggle('scrolled', scrolled);
+            const img = document.getElementById('logoImage');
+            if(img && img.style.display !== 'none') img.src = scrolled ? 'Asset/logo-merah.png' : 'Asset/logo-putih.png';
+        });
+        document.getElementById('logoButton').addEventListener('click', (e)=>{ e.preventDefault(); goToProdi(); });
+        document.getElementById('navBeranda').addEventListener('click', ()=>{ window.location.href = 'https://frontmanggala.my.id/'; });
+        document.getElementById('navAkademik').addEventListener('click', goToProdi);
+
+        // Initial render
+        renderProdiPage();
+        updateLogoProgress(8);   // set to week 8
+        showPage(prodiPage);
+    })();
+</script>
+</body>
+</html>
